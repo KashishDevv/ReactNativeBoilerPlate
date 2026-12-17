@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import NetInfo from '@react-native-community/netinfo';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { FontAwesome } from '@react-native-vector-icons/fontawesome';
+import { TriangleAlert } from 'lucide-react-native';
 
 // Modal component for showing no internet connection alert
 function ConnectionInfoAlert({ isVisible, onClose }) {
@@ -18,7 +18,7 @@ function ConnectionInfoAlert({ isVisible, onClose }) {
           <TouchableOpacity
           // onPress={onClose}
           >
-            <FontAwesome name="exclamation-triangle" size={50} color="#777777" />
+            <TriangleAlert size={50} color="#777777" />
           </TouchableOpacity>
         </View>
       </View>

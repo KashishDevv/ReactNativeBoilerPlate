@@ -13,11 +13,12 @@ A comprehensive React Native boilerplate project with Redux Toolkit, React Navig
 - **Async Storage** - Persistent storage for Redux state
 - **Splash Screen** - Native splash screen integration
 - **TypeScript Support** - TypeScript configuration for type safety
+- **Lucide Icons** - SVG icons via `lucide-react-native` + `react-native-svg`
 - **Jest Testing** - Testing setup with Jest
 
 ## 📋 Prerequisites
 
-- Node.js >= 20
+- Node.js `^22.13.0 || ^24.3.0 || >=26.0.0`
 - React Native development environment set up ([Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment))
 - iOS: Xcode and CocoaPods
 - Android: Android Studio and JDK
@@ -78,7 +79,9 @@ yarn install
 
 ### Step 2: Install iOS Dependencies
 
-For iOS, you need to install CocoaPods dependencies. The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+This project uses CocoaPods for iOS dependencies (existing apps stay on CocoaPods until you migrate with `npx react-native spm add --deintegrate`).
+
+The first time you set up the project, run the Ruby bundler to install CocoaPods itself:
 
 ```sh
 bundle install

@@ -2,6 +2,14 @@
 #
 .DS_Store
 
+# Editor / local tooling
+.cursor/
+.vscode/
+.idea/
+
+# Legacy Yarn config (use .yarnrc.yml)
+.yarnrc
+
 # Xcode
 #
 build/
