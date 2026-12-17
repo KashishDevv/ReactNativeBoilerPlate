@@ -9,14 +9,16 @@
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		2EAD05F9C9C724CE09B3335C /* libPods-ReactNativeBoilerPlate.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EEC05E05CF858339CD469EFD /* libPods-ReactNativeBoilerPlate.a */; };
-		520F96712DCE3699006A8CDE /* BridgingCodeModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529078962C411AE500D5D254 /* BridgingCodeModule.swift */; };
-		520F96722DCE3699006A8CDE /* BridgingCodeModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 529078942C411AD000D5D254 /* BridgingCodeModule.m */; };
+		52A100032DCE3700006A8CDE /* RCTNativeBridgingCode.mm in Sources */ = {isa = PBXBuildFile; fileRef = 52A100022DCE3700006A8CDE /* RCTNativeBridgingCode.mm */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		97CDB22E601C3DC01C0AD3FD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DEB8A825499ECA680EBFFB21 /* PrivacyInfo.xcprivacy */; };
 		A41551C62E436C1000AD7C58 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A41551C52E436C1000AD7C58 /* Images.xcassets */; };
-		D552DECA3169496986AC0A04 /* NunitoSans_10pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ACEC8BCEF3F84043B02FFFE0 /* NunitoSans_10pt-Regular.ttf */; };
+		765BCACAC6584036836944A1 /* Fraunces-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5C3AD860B25D408A9940D01A /* Fraunces-SemiBold.ttf */; };
+		DEFB19FD86F94173B45FCC5B /* NunitoSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EA67C31A7A8C4BB7986BF3C8 /* NunitoSans-Bold.ttf */; };
+		1251F9F1E91C49B29BAC3696 /* NunitoSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5AF65519B97E4CDBAAEB7518 /* NunitoSans-Regular.ttf */; };
+		389D635AAC94481687F17656 /* NunitoSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D37FA72450474379883D1513 /* NunitoSans-SemiBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,17 +27,20 @@
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = ReactNativeBoilerPlate/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		14B2ECB534BCA6C45DF6475C /* Pods-ReactNativeBoilerPlate.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReactNativeBoilerPlate.debug.xcconfig"; path = "Target Support Files/Pods-ReactNativeBoilerPlate/Pods-ReactNativeBoilerPlate.debug.xcconfig"; sourceTree = "<group>"; };
 		3595EA503E154A4A777AC347 /* Pods-ReactNativeBoilerPlate.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReactNativeBoilerPlate.release.xcconfig"; path = "Target Support Files/Pods-ReactNativeBoilerPlate/Pods-ReactNativeBoilerPlate.release.xcconfig"; sourceTree = "<group>"; };
-		529078942C411AD000D5D254 /* BridgingCodeModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BridgingCodeModule.m; sourceTree = "<group>"; };
-		529078962C411AE500D5D254 /* BridgingCodeModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgingCodeModule.swift; sourceTree = "<group>"; };
 		529078982C411AFB00D5D254 /* ReactNativeBoilerPlate-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ReactNativeBoilerPlate-Bridging-Header.h"; sourceTree = "<group>"; };
+		52A100012DCE3700006A8CDE /* RCTNativeBridgingCode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = RCTNativeBridgingCode.h; path = NativeBridgingCode/RCTNativeBridgingCode.h; sourceTree = "<group>"; };
+		52A100022DCE3700006A8CDE /* RCTNativeBridgingCode.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = RCTNativeBridgingCode.mm; path = NativeBridgingCode/RCTNativeBridgingCode.mm; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ReactNativeBoilerPlate/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = ReactNativeBoilerPlate/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = ReactNativeBoilerPlate/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		A41551C52E436C1000AD7C58 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
-		ACEC8BCEF3F84043B02FFFE0 /* NunitoSans_10pt-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NunitoSans_10pt-Regular.ttf"; path = "../src/assets/fonts/NunitoSans_10pt-Regular.ttf"; sourceTree = "<group>"; };
 		DEB8A825499ECA680EBFFB21 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = ReactNativeBoilerPlate/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		EEC05E05CF858339CD469EFD /* libPods-ReactNativeBoilerPlate.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ReactNativeBoilerPlate.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C3AD860B25D408A9940D01A /* Fraunces-SemiBold.ttf */ = {isa = PBXFileReference; name = "Fraunces-SemiBold.ttf"; path = "../src/assets/fonts/Fraunces-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		EA67C31A7A8C4BB7986BF3C8 /* NunitoSans-Bold.ttf */ = {isa = PBXFileReference; name = "NunitoSans-Bold.ttf"; path = "../src/assets/fonts/NunitoSans-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5AF65519B97E4CDBAAEB7518 /* NunitoSans-Regular.ttf */ = {isa = PBXFileReference; name = "NunitoSans-Regular.ttf"; path = "../src/assets/fonts/NunitoSans-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D37FA72450474379883D1513 /* NunitoSans-SemiBold.ttf */ = {isa = PBXFileReference; name = "NunitoSans-SemiBold.ttf"; path = "../src/assets/fonts/NunitoSans-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,7 +72,10 @@
 		1FF3FF75FB2840979E12CD7D /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				ACEC8BCEF3F84043B02FFFE0 /* NunitoSans_10pt-Regular.ttf */,
+				5C3AD860B25D408A9940D01A /* Fraunces-SemiBold.ttf */,
+				EA67C31A7A8C4BB7986BF3C8 /* NunitoSans-Bold.ttf */,
+				5AF65519B97E4CDBAAEB7518 /* NunitoSans-Regular.ttf */,
+				D37FA72450474379883D1513 /* NunitoSans-SemiBold.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -92,8 +100,8 @@
 			isa = PBXGroup;
 			children = (
 				529078982C411AFB00D5D254 /* ReactNativeBoilerPlate-Bridging-Header.h */,
-				529078962C411AE500D5D254 /* BridgingCodeModule.swift */,
-				529078942C411AD000D5D254 /* BridgingCodeModule.m */,
+				52A100012DCE3700006A8CDE /* RCTNativeBridgingCode.h */,
+				52A100022DCE3700006A8CDE /* RCTNativeBridgingCode.mm */,
 				13B07FAE1A68108700A75B9A /* ReactNativeBoilerPlate */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
@@ -187,7 +195,10 @@
 				A41551C62E436C1000AD7C58 /* Images.xcassets in Resources */,
 				13B07FBF1A68108700A75B9A /* BuildFile in Resources */,
 				97CDB22E601C3DC01C0AD3FD /* PrivacyInfo.xcprivacy in Resources */,
-				D552DECA3169496986AC0A04 /* NunitoSans_10pt-Regular.ttf in Resources */,
+				765BCACAC6584036836944A1 /* Fraunces-SemiBold.ttf in Resources */,
+				DEFB19FD86F94173B45FCC5B /* NunitoSans-Bold.ttf in Resources */,
+				1251F9F1E91C49B29BAC3696 /* NunitoSans-Regular.ttf in Resources */,
+				389D635AAC94481687F17656 /* NunitoSans-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,8 +284,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				520F96712DCE3699006A8CDE /* BridgingCodeModule.swift in Sources */,
-				520F96722DCE3699006A8CDE /* BridgingCodeModule.m in Sources */,
+				52A100032DCE3700006A8CDE /* RCTNativeBridgingCode.mm in Sources */,
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
 			);

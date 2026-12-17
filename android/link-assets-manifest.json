@@ -2,8 +2,20 @@
   "migIndex": 1,
   "data": [
     {
-      "path": "src/assets/fonts/NunitoSans_10pt-Regular.ttf",
-      "sha1": "c4bc36919dfa9ee086b71d7b2796fafc22249b97"
+      "path": "src/assets/fonts/Fraunces-SemiBold.ttf",
+      "sha1": "b7d6a22b96cddb6860fb7f79a807de511736fdde"
+    },
+    {
+      "path": "src/assets/fonts/NunitoSans-Bold.ttf",
+      "sha1": "1f77a78c226969ea8420f9ac7a32b37b498678b1"
+    },
+    {
+      "path": "src/assets/fonts/NunitoSans-Regular.ttf",
+      "sha1": "16a6a5b3d7f11c6e7c9d1f09e155e7b1789d6f20"
+    },
+    {
+      "path": "src/assets/fonts/NunitoSans-SemiBold.ttf",
+      "sha1": "ea1fdc29f1dfed49a19de44a8d3f036a441772c6"
     }
   ]
 }

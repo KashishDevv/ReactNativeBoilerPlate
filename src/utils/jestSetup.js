@@ -1,3 +1,16 @@
+require('react-native-gesture-handler/jestSetup');
+
+jest.mock('react-native-worklets', () =>
+  require('react-native-worklets/src/mock'),
+);
+jest.mock('react-native-reanimated', () =>
+  require('react-native-reanimated/mock'),
+);
+jest.mock('react-native-safe-area-context', () => ({
+  ...jest.requireActual('react-native-safe-area-context'),
+  ...require('react-native-safe-area-context/jest/mock').default,
+}));
+
 jest.mock('@react-native-async-storage/async-storage', () => ({
   __esModule: true,
   default: {
@@ -13,105 +26,88 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   },
 }));
 
-jest.mock('react-native-size-matters', () => ({
-  moderateScale: size => size,
-  moderateVerticalScale: size => size,
-}));
-
 jest.mock('react-native-device-info', () => ({
-  getVersion: jest.fn(() => '1.0.0'),
+  __esModule: true,
+  default: {
+    getVersion: jest.fn(() => '1.0.0'),
+    getBuildNumber: jest.fn(() => '1'),
+    getBundleId: jest.fn(() => 'com.example.app'),
+  },
 }));
 
 jest.mock('@react-native-community/netinfo', () => ({
   __esModule: true,
   default: {
     addEventListener: jest.fn(() => jest.fn()),
-    fetch: jest.fn(() => Promise.resolve({isConnected: true})),
+    fetch: jest.fn(() =>
+      Promise.resolve({ isConnected: true, isInternetReachable: true }),
+    ),
   },
 }));
 
-jest.mock('lucide-react-native', () => ({
-  TriangleAlert: 'TriangleAlert',
+/** In-memory Keychain, so token flows behave as they do on a device. */
+jest.mock('react-native-keychain', () => {
+  const items = new Map();
+  return {
+    ACCESSIBLE: { WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'AccessibleWhenUnlockedThisDeviceOnly' },
+    setGenericPassword: jest.fn(async (username, password, { service }) => {
+      items.set(service, { username, password, service });
+      return true;
+    }),
+    getGenericPassword: jest.fn(async ({ service }) => items.get(service) ?? false),
+    resetGenericPassword: jest.fn(async ({ service }) => items.delete(service)),
+  };
+});
+
+jest.mock('react-native-haptic-feedback', () => ({
+  __esModule: true,
+  default: { trigger: jest.fn() },
 }));
+
+jest.mock('lucide-react-native', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const Icon = props => React.createElement(View, props);
+  return new Proxy(
+    {},
+    {
+      get: () => Icon,
+    },
+  );
+});
 
 jest.mock('react-native-svg', () => {
   const React = require('react');
-  const {View} = require('react-native');
+  const { View } = require('react-native');
   return {
     __esModule: true,
     default: View,
     Svg: View,
-    Circle: View,
-    Ellipse: View,
-    G: View,
-    Text: View,
-    TSpan: View,
-    TextPath: View,
     Path: View,
-    Polygon: View,
-    Polyline: View,
-    Line: View,
+    Circle: View,
     Rect: View,
-    Use: View,
-    Image: View,
-    Symbol: View,
-    Defs: View,
-    LinearGradient: View,
-    RadialGradient: View,
-    Stop: View,
-    ClipPath: View,
-    Pattern: View,
-    Mask: View,
+    G: View,
   };
 });
-
-jest.mock('react-native-gesture-handler', () => {
-  const View = require('react-native').View;
-  return {
-    GestureHandlerRootView: View,
-    Swipeable: View,
-    DrawerLayout: View,
-    State: {},
-    PanGestureHandler: View,
-    BaseButton: View,
-    RectButton: View,
-    BorderlessButton: View,
-    Directions: {},
-  };
-});
-
-jest.mock('@react-navigation/native', () => {
-  return {
-    __esModule: true,
-    useNavigation: jest.fn(),
-    NavigationContainer: ({children}) => children,
-  };
-});
-
-jest.mock('@react-navigation/native-stack', () => ({
-  createNativeStackNavigator: jest.fn(() => ({
-    Navigator: ({children}) => children,
-    Screen: () => null,
-  })),
-}));
-
-jest.mock('react-redux', () => ({
-  useDispatch: jest.fn(),
-  Provider: ({children}) => children,
-}));
 
 jest.mock('react-native-splash-screen', () => ({
   hide: jest.fn(),
   show: jest.fn(),
 }));
 
-jest.mock('redux-persist/integration/react', () => ({
-  PersistGate: ({children}) => children,
-}));
+jest.mock('@shopify/flash-list', () => {
+  const { FlatList } = require('react-native');
+  return { FlashList: FlatList };
+});
 
 jest.mock('../native-modules/NativeBridgingCodeModule', () => ({
   __esModule: true,
   default: {
-    getDeviceInfo: jest.fn(() => Promise.resolve('{}')),
+    passString: jest.fn(str => Promise.resolve(str)),
+    bothClassifyAndCallback: jest.fn(img => Promise.resolve(img)),
+    makeApiCall: jest.fn(() => Promise.resolve('{}')),
+    showToast: jest.fn(),
+    examplePayment: jest.fn((a, b) => Promise.resolve([a, b])),
+    callExampleApi: jest.fn(() => Promise.resolve(['Success', '{}'])),
   },
 }));
